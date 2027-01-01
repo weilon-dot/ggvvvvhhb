@@ -1,0 +1,144 @@
+@import "tailwindcss";
+@import "@fontsource/caveat/cyrillic-400.css";
+@import "@fontsource/caveat/latin-400.css";
+@import "@fontsource/caveat/cyrillic-600.css";
+@import "@fontsource/caveat/latin-600.css";
+@import "@fontsource/cormorant-garamond/cyrillic-500.css";
+@import "@fontsource/cormorant-garamond/latin-500.css";
+
+@theme {
+  --font-hand: "Caveat", cursive;
+  --font-serif: "Cormorant Garamond", Georgia, serif;
+}
+
+body {
+  margin: 0;
+  background: #170e16;
+}
+
+@layer components {
+  .btn-pink {
+    border-radius: 999px;
+    background: linear-gradient(#ffa3bb, #f686a5);
+    color: #2b0f19;
+    font-weight: 700;
+    box-shadow: 0 10px 30px -6px rgba(255, 130, 165, 0.45);
+    cursor: pointer;
+  }
+  .btn-pink:active {
+    transform: scale(0.97);
+  }
+  .btn-dark {
+    border-radius: 999px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    background: #241a23;
+    color: #e9dde2;
+    cursor: pointer;
+  }
+}
+
+.glow {
+  background: radial-gradient(circle at 50% 42%, #3d2030 0%, #170e16 55%);
+}
+.envelope {
+  display: block;
+  width: min(100%, 21rem);
+  aspect-ratio: 300 / 204;
+  perspective: 800px;
+  cursor: pointer;
+  animation: float 4s ease-in-out infinite;
+}
+.env-body {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 14px;
+  background: #e9e3e0;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5);
+}
+.env-flap {
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 56%;
+  border-radius: 14px 14px 0 0;
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+  background: linear-gradient(#f7f2ee, #c9c2c1);
+  transform-origin: top;
+  transition: transform 0.9s ease 0.3s;
+}
+.env-seal {
+  position: absolute;
+  left: 50%;
+  top: 53%;
+  z-index: 11;
+  display: grid;
+  place-items: center;
+  width: 4.2rem;
+  height: 4.2rem;
+  translate: -50% -50%;
+  border-radius: 50%;
+  background: #8c2f49;
+  border: 5px solid #a8445f;
+  box-shadow: 0 6px 16px rgba(60, 10, 25, 0.45), inset 0 0 0 3px #76243b;
+  color: #d98ba0;
+  font-size: 2rem;
+  transition: transform 0.5s, opacity 0.5s;
+}
+.env-stamp {
+  position: absolute;
+  right: 4%;
+  bottom: 6%;
+  z-index: 10;
+  display: grid;
+  place-items: center;
+  width: 4rem;
+  height: 4rem;
+  border-radius: 50%;
+  border: 3px double #a59a9d;
+  color: #8f8488;
+  font-size: 0.5rem;
+  text-transform: uppercase;
+  rotate: -14deg;
+}
+.opening .env-seal {
+  transform: scale(1.7) rotate(25deg);
+  opacity: 0;
+}
+.opening .env-flap {
+  transform: rotateX(180deg);
+}
+.paper {
+  background:
+    linear-gradient(transparent 46%, rgba(0, 0, 0, 0.05) 50%, rgba(255, 255, 255, 0.5) 51%, transparent 55%),
+    #f3ede6;
+  box-shadow: 0 30px 70px rgba(0, 0, 0, 0.45);
+}
+
+.fade-in { animation: fade 1s ease both; }
+.rise { animation: rise 1.1s ease both; }
+.intro { animation: fade 0.8s ease 2.4s reverse both; }
+.unfold { animation: unfold 1s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+.fold { animation: fold 1.1s cubic-bezier(0.6, 0, 0.8, 0.4) both; }
+.envelope.flyaway { animation: flyaway 2.1s ease-in-out 0.8s both; }
+.shake { animation: shake 0.4s; }
+.pulse-soft { animation: pulse-soft 2s ease-in-out infinite; }
+
+@keyframes fade { from { opacity: 0; } }
+@keyframes rise { from { opacity: 0; transform: translateY(16px); } }
+@keyframes unfold { from { opacity: 0; transform: translateY(60px) scaleY(0.3); } }
+@keyframes fold {
+  50% { transform: scaleY(0.45) scaleX(0.85); opacity: 1; }
+  to { transform: scale(0.1); opacity: 0; }
+}
+@keyframes flyaway {
+  0% { opacity: 0; transform: scale(0.4); }
+  25%, 45% { opacity: 1; transform: scale(1); }
+  100% { opacity: 0; transform: scale(0) rotate(540deg); filter: brightness(2); }
+}
+@keyframes float { 50% { transform: translateY(-8px); } }
+@keyframes shake {
+  25% { transform: translateX(-10px); }
+  75% { transform: translateX(10px); }
+}
+@keyframes pulse-soft { 50% { opacity: 0.4; } }
